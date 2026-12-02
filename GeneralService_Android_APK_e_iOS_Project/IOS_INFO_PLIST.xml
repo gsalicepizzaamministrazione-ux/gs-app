@@ -1,0 +1,12 @@
+<!-- Aggiungere in ios/App/App/Info.plist dentro <dict> -->
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>General Service utilizza la posizione GPS per verificare la sede e tracciare le consegne.</string>
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>General Service mantiene attivo il GPS dal login fino al logout per tracciare le consegne anche in background.</string>
+<key>NSLocationAlwaysUsageDescription</key>
+<string>General Service richiede l'accesso continuo alla posizione durante il turno di consegna.</string>
+<key>UIBackgroundModes</key>
+<array>
+  <string>location</string>
+  <string>fetch</string>
+</array>

@@ -1,0 +1,15 @@
+{
+  "appId": "it.generalservice.presenze",
+  "appName": "General Service",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "BackgroundGeolocation": {
+      "backgroundTitle": "General Service \u2014 GPS Rider Attivo",
+      "backgroundMessage": "Rilevamento posizione attivo fino al logout"
+    }
+  }
+}

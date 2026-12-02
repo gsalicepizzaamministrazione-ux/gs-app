@@ -1,0 +1,44 @@
+====================================================================
+GENERAL SERVICE — PACCHETTO APP NATIVA ANDROID (.APK) & iOS (.IPA)
+====================================================================
+
+In questo archivio trovi il progetto completo con la tua app
+(www/index.html) già collegata al plugin nativo
+@capacitor-community/background-geolocation, che mantiene attivo il GPS
+dal login fino al logout anche se il rider chiude l'app o la rimuove
+dal multitasking.
+
+--------------------------------------------------------------------
+METODO 1 (PIÙ VELOCE, ZERO INSTALLAZIONI SUL PC): GITHUB ACTIONS
+--------------------------------------------------------------------
+1. Crea un repository privato gratuito su GitHub e carica tutti i file
+   di questa cartella (inclusa la cartella nascosta .github/workflows/).
+2. Vai nella scheda "Actions" del repository su GitHub.
+3. GitHub compilerà automaticamente in cloud su Linux e macOS:
+   - GeneralService-Android-APK  -> contiene il file .apk pronto da
+     installare sui telefoni Android dei rider.
+   - GeneralService-iOS-IPA      -> contiene il file .ipa per iPhone.
+
+--------------------------------------------------------------------
+METODO 2 (COMPILAZIONE IN LOCALE SU PC / MAC)
+--------------------------------------------------------------------
+1. Estrai lo ZIP e apri il terminale nella cartella.
+2. Esegui:
+   npm install
+   npx cap add android
+   npx cap add ios
+   npx cap sync
+
+3. Prima di compilare, incolla i permessi GPS in background:
+   - Per Android: copia il contenuto di ANDROID_PERMISSIONS.xml dentro
+     android/app/src/main/AndroidManifest.xml
+   - Per iOS: copia il contenuto di IOS_INFO_PLIST.xml dentro
+     ios/App/App/Info.plist
+
+4. Genera i due pacchetti installabili:
+   - APK Android:
+     cd android && ./gradlew assembleDebug
+     (Trovi l'APK in: android/app/build/outputs/apk/debug/app-debug.apk)
+   - App iOS (su Mac con Xcode):
+     npx cap open ios
+     (In Xcode: Product -> Archive -> Distribute App)
